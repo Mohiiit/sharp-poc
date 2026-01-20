@@ -7,6 +7,10 @@ poc/artifacts/
 *.bin
 *.proof
 
+# Python cache
+**/__pycache__/
+*.pyc
+
 # Secrets/keys
 *.pem
 *.key

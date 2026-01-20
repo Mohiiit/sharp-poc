@@ -84,3 +84,42 @@ Each run writes to `poc/artifacts/<timestamp>/` and updates `poc/artifacts/lates
     ```
 
 The TODOs are flagged in `poc/scripts/run_poc.sh`.
+
+## Slack Listener
+
+Two-way Slack command bridge that reads messages from a channel and executes them as shell commands.
+
+```bash
+export SLACK_BOT_TOKEN="xoxb-***"
+export SLACK_CHANNEL_ID="C0A8RQQUER1"
+python3 /home/ubuntu/on-prem-sharp/poc/tools/slack_listener.py
+```
+
+Optional environment variables:
+- `SLACK_REPLY_IN_THREAD=true` (default: true)
+- `SLACK_POLL_INTERVAL=2`
+- `SLACK_COMMAND_TIMEOUT=3600`
+- `SLACK_COMMAND_WORKDIR=/home/ubuntu/on-prem-sharp`
+- `SLACK_STATE_FILE=/tmp/slack_listener_state.json`
+- `SLACK_LOG_FILE=/tmp/slack_instructions.log`
+- `SLACK_EXECUTE_COMMANDS=false` (default: false)
+- `SLACK_USE_TMUX=true` (default: true)
+- `SLACK_ACK_INSTRUCTIONS=true` (default: true)
+
+## Slack Executor (log watcher)
+
+Polls the instruction log and executes commands automatically, reporting results to Slack.
+
+```bash
+export SLACK_BOT_TOKEN="xoxb-***"
+export SLACK_CHANNEL_ID="C0A8RQQUER1"
+python3 /home/ubuntu/on-prem-sharp/poc/tools/slack_executor.py
+```
+
+Optional environment variables:
+- `SLACK_LOG_FILE=/tmp/slack_instructions.log`
+- `SLACK_EXECUTOR_STATE_FILE=/tmp/slack_executor_state.json`
+- `SLACK_POLL_INTERVAL=2`
+- `SLACK_COMMAND_TIMEOUT=3600`
+- `SLACK_COMMAND_WORKDIR=/home/ubuntu/on-prem-sharp`
+- `SLACK_EXECUTOR_USE_TMUX=true` (default: true)
