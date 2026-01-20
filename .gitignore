@@ -1,0 +1,15 @@
+# Local/agent settings
+.claude/
+
+# Artifacts and large binaries
+poc/artifacts/
+*.zip
+*.bin
+*.proof
+
+# Secrets/keys
+*.pem
+*.key
+
+# OS files
+.DS_Store
