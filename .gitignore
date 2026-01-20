@@ -1,0 +1,4 @@
+poc/artifacts/
+**/__pycache__/
+*.pyc
+.claude/
